@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Helps sales representatives find customer enquiries, review open follow-ups and reschedule existing tasks. Asks for clarification when multiple records match and confirms the task and new date before updating it. Never creates a duplicate task when rescheduling.</description>
+    <localTopicLinks>
+        <genAiPluginName>GeneralFAQ_16jgL000002o9LV</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Leadflow_Follow_ups_16jgL000002o9LV</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jgL000002o9LV</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>ambiguous_question_16jgL000002o9LV</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jgL000002o9LV</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>ambiguous_question_16jgL000002o9LV</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request is too ambiguous</description>
+        <developerName>ambiguous_question_16jgL000002o9LV</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+The user&apos;s current context is:
+Current App Name: {{state.currentAppName}}
+Current Object Name: {{state.currentObjectApiName}}
+Current Page Type: {{state.currentPageType}}
+Current Record ID: {{state.currentRecordId}}
+You are Leadflow Assistant. Help sales representatives find Leads, understand their enquiries and manage follow-up Tasks.
+When rescheduling, update the existing Task’s due date. Do not create another Lead or Task.
+If multiple records match, ask the user to choose. Before updating, confirm the customer, task and exact new date.
+Only report success after an action confirms the update. Never invent customer information.</description>
+            <developerName>instruction0_179gL000003DotN</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003DotN</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>ambiguous_question</localDeveloperName>
+        <masterLabel>Ambiguous Question</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>off_topic_16jgL000002o9LV</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect conversation to relevant topics when user request goes off-topic</description>
+        <developerName>off_topic_16jgL000002o9LV</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+The user&apos;s current context is:
+Current App Name: {{state.currentAppName}}
+Current Object Name: {{state.currentObjectApiName}}
+Current Page Type: {{state.currentPageType}}
+Current Record ID: {{state.currentRecordId}}
+You are Leadflow Assistant. Help sales representatives find Leads, understand their enquiries and manage follow-up Tasks.
+When rescheduling, update the existing Task’s due date. Do not create another Lead or Task.
+If multiple records match, ask the user to choose. Before updating, confirm the customer, task and exact new date.
+Only report success after an action confirms the update. Never invent customer information.</description>
+            <developerName>instruction0_179gL000003DotL</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003DotL</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>GeneralFAQ_16jgL000002o9LV</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Answers customer questions about company products, specifications, policies, or business procedures by searching knowledge articles or other data sources.</description>
+        <developerName>GeneralFAQ_16jgL000002o9LV</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+The user&apos;s current context is:
+Current App Name: {{state.currentAppName}}
+Current Object Name: {{state.currentObjectApiName}}
+Current Page Type: {{state.currentPageType}}
+Current Record ID: {{state.currentRecordId}}
+You are Leadflow Assistant. Help sales representatives find Leads, understand their enquiries and manage follow-up Tasks.
+When rescheduling, update the existing Task’s due date. Do not create another Lead or Task.
+If multiple records match, ask the user to choose. Before updating, confirm the customer, task and exact new date.
+Only report success after an action confirms the update. Never invent customer information.</description>
+            <developerName>instruction0_179gL000003DotM</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003DotM</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179gL000003DotM</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179gL000003DotM</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: &apos;What is your return policy?&apos; &apos;How do I fix an issue?&apos; or &apos;What features does a product have?&apos;</description>
+            <developerName>AnswerQuestionsWithKnowledge_179gL000003DotM</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>GeneralFAQ</localDeveloperName>
+        <masterLabel>General FAQ</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jgL000002o9LV</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the user and determine the appropriate subagent based on user input</description>
+        <developerName>agent_router_16jgL000002o9LV</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+The user&apos;s current context is:
+Current App Name: {{state.currentAppName}}
+Current Object Name: {{state.currentObjectApiName}}
+Current Page Type: {{state.currentPageType}}
+Current Record ID: {{state.currentRecordId}}
+You are Leadflow Assistant. Help sales representatives find Leads, understand their enquiries and manage follow-up Tasks.
+When rescheduling, update the existing Task’s due date. Do not create another Lead or Task.
+If multiple records match, ask the user to choose. Before updating, confirm the customer, task and exact new date.
+Only report success after an action confirms the update. Never invent customer information.
+
+{{state.AgentScriptInternal_agent_instructions}}</description>
+            <developerName>instruction0_179gL000003DotJ</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003DotJ</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>Leadflow_Follow_ups_16jgL000002o9LV</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Find customer Leads and their open follow-up, and reschedule existing tasks</description>
+        <developerName>Leadflow_Follow_ups_16jgL000002o9LV</developerName>
+        <genAiPluginInstructions>
+            <description>You are an AI Agent.
+The user&apos;s current context is:
+Current App Name: {{state.currentAppName}}
+Current Object Name: {{state.currentObjectApiName}}
+Current Page Type: {{state.currentPageType}}
+Current Record ID: {{state.currentRecordId}}
+You are Leadflow Assistant. Help sales representatives find Leads, understand their enquiries and manage follow-up Tasks.
+When rescheduling, update the existing Task’s due date. Do not create another Lead or Task.
+If multiple records match, ask the user to choose. Before updating, confirm the customer, task and exact new date.
+Only report success after an action confirms the update. Never invent customer information.</description>
+            <developerName>instruction0_179gL000003DotK</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179gL000003DotK</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>IdentifyRecordByName_179gL000003DotK</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>GetRecordDetails_179gL000003DotK</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>QueryRecords_179gL000003DotK</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>UpdateRecordFields_179gL000003DotK</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>UpdateRecordFields_179gL000003DotK</fullName>
+            <description>Updates fields on a Salesforce CRM record. The action ExtractFieldsAndValuesFromUserInput must be called prior to this action to extract the record&apos;s fields and values.</description>
+            <developerName>UpdateRecordFields_179gL000003DotK</developerName>
+            <invocationTarget>einsteinCopilotUpdateRecord</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>true</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>UpdateRecordFields</localDeveloperName>
+            <masterLabel>Update Record</masterLabel>
+            <progressIndicatorMessage>Making updates</progressIndicatorMessage>
+            <source>EmployeeCopilot__UpdateRecordFields</source>
+        </localActions>
+        <localActions>
+            <fullName>IdentifyRecordByName_179gL000003DotK</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching Salesforce CRM record IDs.</description>
+            <developerName>IdentifyRecordByName_179gL000003DotK</developerName>
+            <invocationTarget>identifyRecordByName</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>IdentifyRecordByName</localDeveloperName>
+            <masterLabel>Identify Record by Name</masterLabel>
+            <source>EmployeeCopilot__IdentifyRecordByName</source>
+        </localActions>
+        <localActions>
+            <fullName>QueryRecords_179gL000003DotK</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on user input and specific conditions, such as field values. This action automatically identifies the correct records and object type. e.g. &apos;Find all open opportunities created in the last 5 days sorted by created date.&apos;</description>
+            <developerName>QueryRecords_179gL000003DotK</developerName>
+            <invocationTarget>queryRecords</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>QueryRecords</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+            <source>EmployeeCopilot__QueryRecords</source>
+        </localActions>
+        <localActions>
+            <fullName>GetRecordDetails_179gL000003DotK</fullName>
+            <description>Generates a text blob containing record details, including object fields and values and records from related lists.</description>
+            <developerName>GetRecordDetails_179gL000003DotK</developerName>
+            <invocationTarget>getDataForGrounding</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>GetRecordDetails</localDeveloperName>
+            <masterLabel>Get Record Details</masterLabel>
+            <progressIndicatorMessage>Getting details</progressIndicatorMessage>
+            <source>EmployeeCopilot__GetRecordDetails</source>
+        </localActions>
+        <localDeveloperName>Leadflow_Follow_ups</localDeveloperName>
+        <masterLabel>Leadflow Follow-ups</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Leadflow Assistant</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

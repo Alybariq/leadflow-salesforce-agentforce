@@ -1,0 +1,15 @@
+:host { display: block; }
+.workspace { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.5fr); gap: 1.5rem; }
+.panel { min-width: 0; padding: 1.25rem; border: 1px solid #d8dde6; border-radius: 12px; }
+.list-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+.lead-card { padding: 1rem; background: #f7f9fc; border: 1px solid #e5e9f0; border-radius: 8px; overflow-wrap: anywhere; }
+.enquiry { white-space: pre-wrap; }
+@media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } }
+
+.timing { border-radius: 1rem; padding: .2rem .7rem; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.timing-overdue { background: #fce7e7; color: #8e030f; }
+.timing-upcoming { background: #e5f2ff; color: #064b87; }
+.timing-neutral { background: #eceff3; color: #374151; }
+
+.draft-panel { padding: 1rem; border: 1px solid #91b9e8; border-radius: 8px; background: #f3f8ff; }
+lightning-textarea { --slds-c-textarea-sizing-min-height: 180px; }

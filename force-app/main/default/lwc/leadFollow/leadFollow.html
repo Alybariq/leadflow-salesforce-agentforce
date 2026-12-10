@@ -1,0 +1,138 @@
+<template>
+    <lightning-card title="Leadflow" icon-name="standard:lead">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-heading_medium">Never miss a customer follow-up.</p>
+            <p class="slds-m-top_x-small slds-text-color_weak">Save an enquiry. A follow-up is scheduled for tomorrow automatically.</p>
+            <div class="workspace slds-m-top_large">
+                <section class="panel" aria-label="New enquiry">
+                    <h2 class="slds-text-heading_small slds-m-bottom_small">New enquiry</h2>
+                    <lightning-button label="Import enquiry" icon-name="utility:upload" onclick={handleImportEnquiry} aria-expanded={showImport} disabled={formDisabled}></lightning-button>
+                    <template lwc:if={showImport}>
+                        <div class="slds-m-vertical_medium">
+                            <lightning-textarea label="Paste the customer's message" placeholder="Paste an email or enquiry here…" value={importMessage} onchange={handleImportMessage} maxlength="6000" disabled={formDisabled}></lightning-textarea>
+                            <p class="slds-text-body_small slds-text-color_weak slds-m-vertical_small">Send this message to Salesforce AI to replace the new enquiry form details. Description summarizes the main request. Review before saving. Missing information stays blank.</p>
+                            <lightning-button label="Fill form with AI" onclick={fillFormWithAI} disabled={importDisabled}></lightning-button>
+                            <template lwc:if={importing}><p role="status">Reading the message…</p></template>
+                            <template lwc:if={importError}><p role="alert" class="slds-text-color_error">{importError}</p></template>
+                            <template lwc:if={importNotice}><p role="status" class="slds-m-top_small">{importNotice}</p></template>
+                        </div>
+                    </template>
+                    <lightning-record-edit-form data-create-form object-api-name="Lead" onsubmit={handleSubmit} onsuccess={handleSuccess} onerror={handleError}>
+                        <lightning-messages></lightning-messages>
+                        <lightning-input-field field-name="FirstName" disabled={formDisabled}></lightning-input-field>
+                        <lightning-input-field field-name="LastName" required disabled={formDisabled}></lightning-input-field>
+                        <lightning-input-field field-name="Company" required disabled={formDisabled}></lightning-input-field>
+                        <lightning-input-field field-name="Email" required disabled={formDisabled}></lightning-input-field>
+                        <p class="slds-text-body_small slds-text-color_weak">Email format: test@test.com</p>
+                        <template lwc:if={emailValidationError}><p role="alert" class="slds-text-color_error">{emailValidationError}</p></template>
+                        <lightning-input-field field-name="Description" required disabled={formDisabled}></lightning-input-field>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">Saving creates a follow-up due tomorrow. Use fictional data for your demo.</p>
+                        <lightning-button type="submit" variant="brand" label="Save enquiry" disabled={formDisabled}></lightning-button>
+                        <template lwc:if={saving}><p role="status" class="slds-m-top_small">Saving…</p></template>
+                        <template lwc:if={successMessage}><p role="status" class="slds-m-top_small slds-text-color_success">{successMessage}</p></template>
+                    </lightning-record-edit-form>
+                </section>
+                <section class="panel" aria-label="Saved enquiries">
+                    <div class="list-header">
+                        <h2 class="slds-text-heading_small">Latest open leads ({leadCount})</h2>
+                        <lightning-button label="Refresh" onclick={refresh} disabled={refreshDisabled}></lightning-button>
+                    </div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">Up to 50 most recent unconverted leads you can access, including existing Salesforce leads.</p>
+                    <template lwc:if={loading}><p role="status">Loading enquiries…</p></template>
+                    <template lwc:if={error}><p role="alert" class="slds-text-color_error">{error}</p></template>
+                    <template lwc:if={isEmpty}><p>No enquiries yet. Add your first customer using the form.</p></template>
+                    <template for:each={leads} for:item="lead">
+                        <article key={lead.Id} class="lead-card slds-m-bottom_small">
+                            <div class="list-header">
+                                <lightning-button variant="base" label={lead.Name} data-id={lead.Id} onclick={openLead}></lightning-button>
+                                <lightning-button-icon icon-name="utility:edit" alternative-text="Edit enquiry" title="Edit enquiry" data-id={lead.Id} onclick={editLead}></lightning-button-icon>
+                            </div>
+                            <p>{lead.Company}</p>
+                            <p class="slds-text-color_weak">{lead.Email}</p>
+                            <p class="enquiry slds-m-top_small">{lead.Description}</p>
+                            <div class="slds-m-top_small"><lightning-badge label={lead.Status}></lightning-badge></div>
+                            <div class="slds-m-top_medium">
+                                <lightning-button class="slds-m-right_small" label="Draft reply" icon-name="utility:edit" data-id={lead.Id} onclick={generateDraft} disabled={drafting}></lightning-button>
+                                <lightning-button label="Schedule follow-up" icon-name="utility:date_input" data-id={lead.Id} onclick={scheduleFollowUp}></lightning-button>
+                            </div>
+                        </article>
+                    </template>
+                    <template lwc:if={editLeadId}>
+                        <section class="draft-panel slds-m-top_medium" aria-label="Edit enquiry">
+                            <h3 class="slds-text-heading_small">Edit {editLeadName}</h3>
+                            <lightning-record-edit-form key={editLeadId} object-api-name="Lead" record-id={editLeadId} onsubmit={handleEditSubmit} onsuccess={handleEditSuccess} onerror={handleEditError}>
+                                <lightning-messages></lightning-messages>
+                                <lightning-input-field field-name="FirstName" disabled={editSaving}></lightning-input-field>
+                                <lightning-input-field field-name="LastName" required disabled={editSaving}></lightning-input-field>
+                                <lightning-input-field field-name="Company" required disabled={editSaving}></lightning-input-field>
+                                <lightning-input-field field-name="Email" required disabled={editSaving}></lightning-input-field>
+                                <p class="slds-text-body_small slds-text-color_weak">Email format: test@test.com</p>
+                                <template lwc:if={editEmailValidationError}><p role="alert" class="slds-text-color_error">{editEmailValidationError}</p></template>
+                                <lightning-input-field field-name="Description" required disabled={editSaving}></lightning-input-field>
+                                <lightning-button type="submit" variant="brand" label="Save changes" disabled={editSaving}></lightning-button>
+                                <lightning-button class="slds-m-left_small" label="Cancel" onclick={cancelEdit} disabled={editSaving}></lightning-button>
+                                <template lwc:if={editSaving}><p role="status">Saving changes…</p></template>
+                            </lightning-record-edit-form>
+                        </section>
+                    </template>
+                    <template lwc:if={showDraft}>
+                        <section class="draft-panel slds-m-top_medium" aria-label="Reply draft" aria-live="polite">
+                            <h3 class="slds-text-heading_small">Reply to {draftLeadName}</h3>
+                            <p class="slds-text-body_small slds-m-vertical_small">AI draft — check the facts and edit before using. Nothing is sent or saved automatically.</p>
+                            <template lwc:if={drafting}><p role="status">Drafting reply…</p></template>
+                            <template lwc:if={draftError}><p role="alert" class="slds-text-color_error">{draftError}</p></template>
+                            <template lwc:if={hasDraftText}>
+                                <lightning-textarea data-draft-editor label="Review and edit reply" value={draftText} onchange={editDraft}></lightning-textarea>
+                            </template>
+                            <lightning-button class="slds-m-top_small" label="Close draft" onclick={closeDraft} disabled={drafting}></lightning-button>
+                        </section>
+                    </template>
+                </section>
+            </div>
+            <section class="panel slds-m-top_large" aria-label="Scheduled follow-ups">
+                <div class="list-header">
+                    <h2 class="slds-text-heading_small">Scheduled follow-ups ({followUpCount})</h2>
+                    <lightning-button label="Refresh follow-ups" onclick={refreshFollowUps} disabled={followUpsLoading}></lightning-button>
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">Up to 100 open tasks linked to the 50 recent leads above. Refresh after saving or completing a task. Due badges use your device's local date.</p>
+                <template lwc:if={followUpsLoading}><p role="status">Loading follow-ups…</p></template>
+                <template lwc:if={followUpsError}><p role="alert" class="slds-text-color_error">{followUpsError}</p></template>
+                <template lwc:if={noFollowUps}><p>No open follow-ups. Save a new enquiry to create one automatically.</p></template>
+                <template for:each={followUpCards} for:item="task">
+                    <article key={task.Id} class="lead-card slds-m-bottom_small">
+                        <div class="list-header">
+                            <lightning-button variant="base" label={task.Subject} data-id={task.Id} onclick={openTask}></lightning-button>
+                            <span class={task.badgeClass}>{task.timing}</span>
+                        </div>
+                        <p>{task.leadName}</p>
+                        <template lwc:if={task.ActivityDate}>
+                            <p>Due: {task.dueDateFormatted}</p>
+                        </template>
+                        <p class="enquiry slds-m-top_small">{task.Description}</p>
+                        <p class="slds-text-color_weak slds-m-top_small">{task.Status}</p>
+                    </article>
+                </template>
+                <lightning-button variant="base" label={archiveButtonLabel} onclick={toggleArchive}></lightning-button>
+                <template lwc:if={showArchive}>
+                    <section class="slds-m-top_medium" aria-label="Archived follow-ups">
+                        <h3 class="slds-text-heading_small">Archived follow-ups</h3>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-vertical_small">The 100 most recent completed lead tasks. Open a task to view it or reopen it, then refresh follow-ups.</p>
+                        <template lwc:if={archiveLoading}><p role="status">Loading archive…</p></template>
+                        <template lwc:if={archiveError}><p role="alert" class="slds-text-color_error">{archiveError}</p></template>
+                        <template lwc:if={noArchivedFollowUps}><p>No completed follow-ups yet.</p></template>
+                        <template for:each={archiveCards} for:item="task">
+                            <article key={task.Id} class="lead-card slds-m-bottom_small">
+                                <div class="list-header">
+                                    <lightning-button variant="base" label={task.Subject} data-id={task.Id} onclick={openTask}></lightning-button>
+                                    <span class="timing timing-neutral">Completed</span>
+                                </div>
+                                <p>{task.leadName}</p>
+                                <p class="enquiry slds-m-top_small">{task.Description}</p>
+                            </article>
+                        </template>
+                    </section>
+                </template>
+            </section>
+        </div>
+    </lightning-card>
+</template>
